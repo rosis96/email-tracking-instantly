@@ -1,0 +1,8 @@
+config/database.php
+storage/*
+!storage/**/
+!storage/**/.gitkeep
+!storage/.htaccess
+!storage/index.php
+.DS_Store
+Thumbs.db

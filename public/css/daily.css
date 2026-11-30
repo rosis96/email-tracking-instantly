@@ -1,0 +1,13 @@
+/* Daily Updates grid */
+#daily-grid tr.row-dirty td.first { box-shadow: inset 3px 0 0 var(--accent); }
+#daily-grid input[data-reason] { text-align: left; min-width: 180px; }
+#daily-grid input[data-reason].needed { border-color: var(--amber); }
+#daily-grid input[data-reason]:disabled { background: var(--surface-2); color: var(--text-2); }
+#daily-grid th.group { padding: 4px 6px; }
+#daily-grid th.group.is-collapsed { width: 1%; }
+#daily-grid th.num { font-size: 12px; white-space: normal; min-width: 84px; line-height: 15px; }
+#daily-grid .row-error { max-width: 240px; white-space: normal; }
+.snapshot-campaign { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.snapshot-campaign:last-child { border-bottom: 0; margin-bottom: 0; }
+.snapshot-campaign h3 { margin-bottom: 4px; }
+.snapshot-campaign tr.neg td { color: var(--red-text); background: rgba(224, 49, 49, .06); font-weight: 500; }

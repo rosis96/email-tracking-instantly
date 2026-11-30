@@ -1,0 +1,10 @@
+/* Campaign Planner */
+.planner-inputs input[type=number] { height: 28px; text-align: right; min-width: 90px; font-variant-numeric: tabular-nums; }
+.planner-inputs td { padding: 4px 8px; }
+.planner-inputs .group-row td, .planner-outputs .group-row td { background: var(--surface-2); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); padding: 6px 12px; }
+.planner-outputs tr.emph td { font-weight: 600; }
+.planner-outputs td.num { min-width: 110px; }
+.milestone-table input[type=number] { height: 28px; text-align: right; max-width: 120px; margin-left: auto; display: block; font-variant-numeric: tabular-nums; }
+.milestone-table td { padding: 4px 12px; }
+.reverse-results dd { text-align: right; }
+.reverse-results dd.bad { color: var(--red-text); font-weight: 500; }

@@ -1,0 +1,13 @@
+/* Reports and Expected vs. Actual */
+.report-dl { grid-template-columns: minmax(160px, max-content) 1fr; }
+.report-note { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.report-note:last-child { border-bottom: 0; }
+.expected-table td .delta { font-size: 13px; }
+.report-table tfoot td { white-space: nowrap; }
+@media print {
+  .report-section { break-inside: avoid; margin-top: 10px; }
+  .report-section .card-head { padding: 6px 10px; }
+  .report-section .card-body { padding: 8px 10px; }
+  .grid { display: block; }
+  .grid > .card { margin-top: 10px; }
+}

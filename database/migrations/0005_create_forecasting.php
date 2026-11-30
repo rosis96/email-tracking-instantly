@@ -1,0 +1,91 @@
+<?php
+declare(strict_types=1);
+
+$ts = "created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP";
+$by = "created_by BIGINT UNSIGNED NULL,
+  updated_by BIGINT UNSIGNED NULL";
+$tail = "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
+
+return [
+"CREATE TABLE IF NOT EXISTS campaign_forecasts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  campaign_id BIGINT UNSIGNED NOT NULL,
+  version INT UNSIGNED NOT NULL,
+  status ENUM('draft','submitted','approved','superseded') NOT NULL DEFAULT 'draft',
+  baseline_scenario ENUM('conservative','realistic','optimistic') NOT NULL DEFAULT 'realistic',
+  commitment_type ENUM('booked','attended','qualified') NOT NULL DEFAULT 'booked',
+  is_original TINYINT(1) NOT NULL DEFAULT 0,
+  submitted_by BIGINT UNSIGNED NULL,
+  submitted_at DATETIME NULL,
+  approved_by BIGINT UNSIGNED NULL,
+  approved_at DATETIME NULL,
+  change_reason TEXT NULL,
+  is_demo TINYINT(1) NOT NULL DEFAULT 0,
+  $by,
+  $ts,
+  UNIQUE KEY uq_cf_campaign_version (campaign_id, version),
+  KEY idx_cf_status (status),
+  CONSTRAINT fk_cf_campaign FOREIGN KEY (campaign_id) REFERENCES campaigns(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_cf_approved_by FOREIGN KEY (approved_by) REFERENCES users(id) ON DELETE RESTRICT
+) $tail",
+
+"CREATE TABLE IF NOT EXISTS campaign_forecast_scenarios (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  forecast_id BIGINT UNSIGNED NOT NULL,
+  scenario ENUM('conservative','realistic','optimistic') NOT NULL,
+  target_companies INT UNSIGNED NULL,
+  planned_unique_leads INT UNSIGNED NOT NULL DEFAULT 0,
+  planned_accounts INT UNSIGNED NOT NULL DEFAULT 0,
+  daily_emails_per_account INT UNSIGNED NOT NULL DEFAULT 30,
+  sending_days INT UNSIGNED NOT NULL DEFAULT 0,
+  sequences_count INT UNSIGNED NOT NULL DEFAULT 1,
+  steps_per_sequence INT UNSIGNED NOT NULL DEFAULT 3,
+  avg_touches_per_lead DECIMAL(8,4) NOT NULL DEFAULT 3.0000,
+  planned_daily_new_starts INT UNSIGNED NULL,
+  planned_daily_followups INT UNSIGNED NULL,
+  utilisation DECIMAL(7,4) NOT NULL DEFAULT 0.8500,
+  lead_bounce_rate DECIMAL(7,4) NOT NULL DEFAULT 0.0200,
+  email_bounce_rate DECIMAL(7,4) NOT NULL DEFAULT 0.0200,
+  reply_rate DECIMAL(7,4) NOT NULL DEFAULT 0.0200,
+  positive_ratio DECIMAL(7,4) NOT NULL DEFAULT 0.2000,
+  booking_rate DECIMAL(7,4) NOT NULL DEFAULT 0.3500,
+  attendance_rate DECIMAL(7,4) NOT NULL DEFAULT 0.8000,
+  qualification_rate DECIMAL(7,4) NOT NULL DEFAULT 0.8000,
+  manual_meeting_target DECIMAL(10,2) NULL,
+  reply_delay_days INT UNSIGNED NOT NULL DEFAULT 3,
+  booking_delay_days INT UNSIGNED NOT NULL DEFAULT 4,
+  theoretical_capacity DECIMAL(16,4) NULL,
+  effective_capacity DECIMAL(16,4) NULL,
+  email_demand DECIMAL(16,4) NULL,
+  emails_sent DECIMAL(16,4) NULL,
+  leads_contacted DECIMAL(16,4) NULL,
+  reachable_leads DECIMAL(16,4) NULL,
+  replies DECIMAL(16,4) NULL,
+  positive_replies DECIMAL(16,4) NULL,
+  meetings_booked DECIMAL(16,4) NULL,
+  meetings_attended DECIMAL(16,4) NULL,
+  meetings_qualified DECIMAL(16,4) NULL,
+  eligible_meetings DECIMAL(16,4) NULL,
+  capacity_limited TINYINT(1) NOT NULL DEFAULT 0,
+  used_allocations TINYINT(1) NOT NULL DEFAULT 0,
+  outputs_snapshot LONGTEXT NULL,
+  $ts,
+  UNIQUE KEY uq_cfs_forecast_scenario (forecast_id, scenario),
+  CONSTRAINT fk_cfs_forecast FOREIGN KEY (forecast_id) REFERENCES campaign_forecasts(id) ON DELETE RESTRICT
+) $tail",
+
+"CREATE TABLE IF NOT EXISTS campaign_forecast_milestones (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  forecast_id BIGINT UNSIGNED NOT NULL,
+  week_number INT UNSIGNED NOT NULL,
+  week_start DATE NOT NULL,
+  expected_emails DECIMAL(14,2) NOT NULL DEFAULT 0,
+  expected_replies DECIMAL(14,2) NOT NULL DEFAULT 0,
+  expected_positive DECIMAL(14,2) NOT NULL DEFAULT 0,
+  expected_meetings DECIMAL(14,2) NOT NULL DEFAULT 0,
+  $ts,
+  UNIQUE KEY uq_cfm_forecast_week (forecast_id, week_number),
+  CONSTRAINT fk_cfm_forecast FOREIGN KEY (forecast_id) REFERENCES campaign_forecasts(id) ON DELETE RESTRICT
+) $tail",
+];

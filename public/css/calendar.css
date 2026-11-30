@@ -1,0 +1,20 @@
+/* Calendar views (month/week/timeline/list). Base event classes live in app.css. */
+.cal-views button.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 500; }
+.cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.cal-week .day { min-height: 260px; padding: 6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-width: 0; }
+.cal-week .day.today { background: var(--accent-tint); }
+.cal-week .head { font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+.cal-ev .cal-ws { color: var(--text-2); margin-left: 4px; }
+.cal-more { font-size: 11px; color: var(--text-2); padding: 0 4px; background: none; border: 0; cursor: pointer; }
+.cal-month .day.expanded { min-height: auto; }
+.gantt-wrap { overflow-x: auto; }
+.gantt .bar { cursor: pointer; display: block; }
+.gantt .bar:hover { text-decoration: none; filter: brightness(.95); }
+.gantt .lane-track .bar + .bar { }
+.cal-list td { font-size: 13px; }
+@media (max-width: 900px) {
+  .cal-month .day { min-height: 64px; }
+  .cal-month .cal-ev .label { display: none; }
+  .cal-week { grid-template-columns: 1fr; }
+  .cal-week .day { min-height: 0; }
+}
