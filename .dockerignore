@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+config/database.php
+storage/*
+!storage/.htaccess
+!storage/index.php
+tests
+docs
